@@ -1,9 +1,0 @@
-**/__pycache__
-**/*.pyc
-**/*.db
-**/.env
-/.env
-**/node_modules
-**/dist
-.git
-.venv

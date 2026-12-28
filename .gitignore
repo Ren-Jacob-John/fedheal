@@ -27,3 +27,10 @@ firebase_pk.json
 
 # Firebase CLI logs
 *-debug.log
+
+# Desktop build output
+desktop/ui/
+desktop/dist/
+server-app/server.env
+server-app/.venv/
+fedheal-server.zip

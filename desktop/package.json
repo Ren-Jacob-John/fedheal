@@ -1,0 +1,19 @@
+{
+  "name": "fedheal-desktop",
+  "version": "0.1.0",
+  "description": "FedHeal desktop app",
+  "author": "Ren Jacob John",
+  "main": "main.js",
+  "scripts": {
+    "start": "node build-ui.js && electron .",
+    "dist": "node build-ui.js && electron-builder --win --publish never"
+  },
+  "devDependencies": { "electron": "38.2.0", "electron-builder": "26.0.12" },
+  "build": {
+    "appId": "com.fedheal.desktop",
+    "productName": "FedHeal",
+    "files": ["main.js", "server.js", "ui/**"],
+    "win": { "target": "nsis" },
+    "nsis": { "artifactName": "FedHeal-Setup.exe" }
+  }
+}

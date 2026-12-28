@@ -1,0 +1,19 @@
+name: Desktop installer
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install && npm run dist
+        working-directory: desktop
+      - run: python server-app/make_package.py
+      - run: gh release create $env:GITHUB_REF_NAME desktop/dist/FedHeal-Setup.exe fedheal-server.zip --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
