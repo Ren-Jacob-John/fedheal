@@ -1,0 +1,22 @@
+# server/synthesis's own logic (synthesis.py) has no third-party deps of
+# its own — everything below is either the FastAPI service shell (new in
+# Sprint B) or what server/condition-router/server/model-zoo need, since
+# main.py imports both directly (see sys.path insertion at the top of
+# main.py / synthesis.py / demo.py).
+
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+python-jose[cryptography]==3.3.0
+pydantic==2.9.2
+python-dotenv==1.0.1
+
+# Shared with server/condition-router (kept in sync with its
+# requirements.txt — the vitals specialist + SHAP explainer this
+# service's one endpoint exercises need these):
+scikit-learn==1.5.2
+xgboost==3.3.0
+numpy==1.26.4
+shap==0.46.0
+httpx==0.27.2
+lightgbm==4.7.0   # imported by module6 models/leukemia_cbc.py at import time
+pandas==2.2.3
