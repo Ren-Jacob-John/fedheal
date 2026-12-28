@@ -5,8 +5,8 @@ import TopHUD from "./components/TopHUD.jsx";
 import FederationMap from "./components/FederationMap.jsx";
 import RoundsRail from "./components/RoundsRail.jsx";
 import DetailDrawer from "./components/DetailDrawer.jsx";
-import SystemMap from "./components/SystemMap.jsx";
 import SynthesisView from "./components/SynthesisView.jsx";
+import VitalsView from "./components/VitalsView.jsx";
 import CasesView from "./components/CasesView.jsx";
 
 const POLL_MS = 12000;
@@ -207,19 +207,22 @@ export default function App() {
   const selectedHospital =
     selection && selection !== "core" ? normalizedHospitals.find((h) => h.id === selection) : null;
 
+  // Only the super admin sees the federation map; everyone else starts on Cases/Doctors.
+  const activeView = view === "map" && me.role !== "super_admin" ? "cases" : view;
+
   return (
     <div className="app">
       <TopHUD
         me={me}
         overview={overview}
-        view={view}
+        view={activeView}
         onSetView={setView}
         onLogout={handleLogout}
         onRefresh={() => loadAll(token, me.role)}
         refreshing={refreshing}
       />
 
-      {view === "map" ? (
+      {activeView === "map" ? (
         <>
           <FederationMap
             hospitals={normalizedHospitals}
@@ -241,15 +244,15 @@ export default function App() {
             />
           )}
         </>
-      ) : view === "system" ? (
-        <SystemMap />
-      ) : view === "cases" ? (
+      ) : activeView === "vitals" ? (
+        <VitalsView token={token} me={me} onChanged={() => loadAll(token, me.role, { silent: true })} />
+      ) : activeView === "cases" ? (
         <CasesView token={token} me={me} />
       ) : (
         <SynthesisView token={token} />
       )}
 
-      {view === "map" && (
+      {activeView === "map" && (
         <DetailDrawer
           selection={selection}
           onClose={() => setSelection(null)}

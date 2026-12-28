@@ -13,14 +13,17 @@ export default function TopHUD({ me, overview, view, onSetView, onLogout, onRefr
       </div>
 
       <nav className="hud__tabs glass" aria-label="View">
+        {me.role === "super_admin" ? (
         <button aria-current={view === "map" ? "page" : undefined} className={view === "map" ? "is-active" : ""} onClick={() => onSetView("map")}>
           <span className="hud__tab-icon" aria-hidden="true">◉</span>
           Federation
         </button>
-        <button aria-current={view === "system" ? "page" : undefined} className={view === "system" ? "is-active" : ""} onClick={() => onSetView("system")}>
-          <span className="hud__tab-icon" aria-hidden="true">⌘</span>
-          Architecture
+        ) : (
+        <button aria-current={view === "vitals" ? "page" : undefined} className={view === "vitals" ? "is-active" : ""} onClick={() => onSetView("vitals")}>
+          <span className="hud__tab-icon" aria-hidden="true">↑</span>
+          Vitals
         </button>
+        )}
         {me.role !== "super_admin" && (
           <button aria-current={view === "cases" ? "page" : undefined} className={view === "cases" ? "is-active" : ""} onClick={() => onSetView("cases")}>
             <span className="hud__tab-icon" aria-hidden="true">＋</span>
