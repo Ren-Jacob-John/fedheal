@@ -34,3 +34,4 @@ desktop/dist/
 server-app/server.env
 server-app/.venv/
 fedheal-server.zip
+adminsdk.json
