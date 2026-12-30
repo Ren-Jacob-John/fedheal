@@ -8,6 +8,7 @@ import DetailDrawer from "./components/DetailDrawer.jsx";
 import SynthesisView from "./components/SynthesisView.jsx";
 import VitalsView from "./components/VitalsView.jsx";
 import CasesView from "./components/CasesView.jsx";
+import useScrollVar from "./useScrollVar.js";
 
 const POLL_MS = 12000;
 
@@ -37,6 +38,8 @@ export default function App() {
   const [pulseSignal, setPulseSignal] = useState(0);
   const [refreshing, setRefreshing] = useState(false);
   const [loadError, setLoadError] = useState(null);
+
+  useScrollVar(`${me?.id ?? "out"}:${view}`);
 
   const roundsRef = useRef(rounds);
   roundsRef.current = rounds;

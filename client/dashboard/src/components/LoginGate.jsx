@@ -1,27 +1,9 @@
-import { useMemo, useState } from "react";
-
-// A quiet field of fixed stars behind the login card. Generated once per
-// mount with a seeded-feeling spread so it doesn't look like a repeating
-// texture. Purely decorative — respects prefers-reduced-motion via the
-// "soft-pulse" keyframe being disabled globally.
-function useStarfield(count = 90) {
-  return useMemo(
-    () =>
-      Array.from({ length: count }, (_, i) => ({
-        id: i,
-        x: Math.random() * 100,
-        y: Math.random() * 100,
-        r: Math.random() * 1.6 + 0.4,
-        delay: Math.random() * 4,
-      })),
-    [count]
-  );
-}
+import { useState } from "react";
+import Hero from "./Hero.jsx";
 
 export default function LoginGate({ onLogin, authApiBase, busy, error }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const stars = useStarfield();
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -31,34 +13,17 @@ export default function LoginGate({ onLogin, authApiBase, busy, error }) {
 
   return (
     <div className="login-gate">
-      <svg className="login-gate__stars" aria-hidden="true">
-        {stars.map((s) => (
-          <circle
-            key={s.id}
-            cx={`${s.x}%`}
-            cy={`${s.y}%`}
-            r={s.r}
-            fill="#cfe3f5"
-            style={{
-              animation: `soft-pulse ${4 + s.delay}s ease-in-out infinite`,
-              animationDelay: `${s.delay}s`,
-            }}
-          />
-        ))}
-      </svg>
-
-      <div className="login-gate__card glass">
-        <div className="login-gate__mark" aria-hidden="true">
-          <span className="login-gate__orbit" />
-          <span className="login-gate__core" />
+      <div className="login-gate__top">
+        <Hero />
+        <div className="login-gate__intro">
+          <h1 className="login-gate__title">FedHeal</h1>
+          <p className="login-gate__lead">Hospitals improve one shared model without pooling their records.</p>
+          <p className="login-gate__sub">Scroll to see how a training round works.</p>
         </div>
 
-        <p className="eyebrow">Federated Learning · Healthcare</p>
-        <h1 className="login-gate__title">FedHeal</h1>
-        <p className="login-gate__sub">
-          Sign in with your hospital's credentials. Your patient data never
-          leaves this session — only your login token does.
-        </p>
+        <div className="login-gate__card glass">
+          <h2>Sign in</h2>
+          <p className="login-gate__sub">Use your hospital account.</p>
 
         <form onSubmit={handleSubmit} className="login-gate__form">
           <label className="field">
@@ -86,13 +51,20 @@ export default function LoginGate({ onLogin, authApiBase, busy, error }) {
 
           {error && <p className="login-gate__error">{error}</p>}
 
-          <button type="submit" className="btn btn--primary" disabled={busy}>
+          <button type="submit" className="btn btn--primary" disabled={busy} aria-busy={busy}>
             {busy ? "Signing in…" : "Enter the federation"}
           </button>
         </form>
 
         <p className="login-gate__api mono">talking to {authApiBase}</p>
+        </div>
       </div>
+
+      <ol className="login-gate__steps">
+        <li><h3>Train locally</h3><p>Each hospital trains on its own records.</p></li>
+        <li><h3>Share weights</h3><p>Model updates are sent for aggregation, not patient rows.</p></li>
+        <li><h3>Check, then promote</h3><p>A new global model has to pass validation before it is used.</p></li>
+      </ol>
     </div>
   );
 }

@@ -86,7 +86,7 @@ export default function FederationMap({
         <radialGradient id="coreGradient" cx="50%" cy="45%" r="60%">
           <stop offset="0%" stopColor="var(--core)" />
           <stop offset="55%" stopColor="var(--core-halo)" />
-          <stop offset="100%" stopColor="#1c5f80" stopOpacity="0" />
+          <stop offset="100%" stopColor="var(--teal-dim)" stopOpacity="0" />
         </radialGradient>
       </defs>
 
